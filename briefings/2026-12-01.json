@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-01",
+  "date_display": "Tuesday, 01 December 2026",
+  "is_monday": false,
+  "model": "claude-sonnet-4-5",
+  "generated_at": "2026-12-01T12:09:14.032461+00:00",
+  "sections": {
+    "daily_summary": {
+      "html": "ERROR: Could not generate summary. Reason: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations'}, 'request_id': 'req_011ChaypCKAjwe1Fu7PyU7Gy'}",
+      "text": "ERROR: Could not generate summary. Reason: Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-sonnet-4-5 was not found. It was retired on 2026-11-30. See https://platform.claude.com/docs/en/about-claude/model-deprecations'}, 'request_id': 'req_011ChaypCKAjwe1Fu7PyU7Gy'}"
+    },
+    "weekly_review": {
+      "html": "",
+      "text": "",
+      "takeaways": []
+    },
+    "commentary_review": {
+      "html": "",
+      "text": ""
+    }
+  },
+  "cited_urls": [],
+  "n_cited_urls": 0
+}
