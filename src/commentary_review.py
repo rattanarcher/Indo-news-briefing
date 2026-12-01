@@ -52,6 +52,8 @@ import requests
 from bs4 import BeautifulSoup
 import anthropic
 
+from src.claude_config import DEFAULT_MODEL, call_kwargs, response_text
+
 logger = logging.getLogger(__name__)
 
 # Browser User-Agent. feedparser's default UA is rejected by some
@@ -458,7 +460,8 @@ def _discover_eaf(client, model: str, year: int) -> list[dict]:
         for _ in range(8):
             resp = client.messages.create(
                 model=model,
-                max_tokens=2500,
+                max_tokens=4000,
+                **call_kwargs(),
                 tools=tools,
                 messages=messages,
             )
@@ -608,7 +611,8 @@ def _shortlist(client, candidates: list[dict], model: str) -> list[dict]:
     try:
         resp = client.messages.create(
             model=model,
-            max_tokens=2000,
+            max_tokens=3000,
+            **call_kwargs(),
             messages=[{"role": "user", "content": prompt}],
         )
     except Exception as e:
@@ -653,7 +657,8 @@ def _write_paragraphs(client, shortlist_with_text: list[dict], model: str) -> li
     try:
         resp = client.messages.create(
             model=model,
-            max_tokens=5000,
+            max_tokens=8000,
+            **call_kwargs(),
             messages=[{"role": "user", "content": prompt}],
         )
     except Exception as e:
@@ -726,7 +731,7 @@ def _build_html(entries: list[dict]) -> str:
 # ─── Entry point ──────────────────────────────────────────────────────
 
 def generate_commentary_review(api_key: str, end_date,
-                               model: str = "claude-sonnet-4-5") -> str:
+                               model: str = DEFAULT_MODEL) -> str:
     """
     Generate the "Expert Commentary This Week" section.
 

@@ -4,6 +4,8 @@ Categorises headlines using Claude API and appends them to a growing Excel datab
 """
 
 import anthropic
+
+from src.claude_config import DEFAULT_MODEL, call_kwargs, response_text
 import logging
 import json
 import os
@@ -64,7 +66,7 @@ Example response:
 Respond with ONLY the JSON array. No preamble, no markdown backticks, no explanation."""
 
 
-def categorize_headlines(headlines_list: list[dict], api_key: str, model: str = "claude-sonnet-4-5") -> list[str]:
+def categorize_headlines(headlines_list: list[dict], api_key: str, model: str = DEFAULT_MODEL) -> list[str]:
     """
     Send headlines to Claude API for topic categorisation.
 
@@ -90,7 +92,8 @@ def categorize_headlines(headlines_list: list[dict], api_key: str, model: str = 
 
         message = client.messages.create(
             model=model,
-            max_tokens=4000,
+            max_tokens=6000,
+            **call_kwargs(),
             messages=[
                 {
                     "role": "user",
@@ -101,14 +104,14 @@ def categorize_headlines(headlines_list: list[dict], api_key: str, model: str = 
             ]
         )
 
-        response_text = message.content[0].text.strip()
+        raw = response_text(message).strip()
 
         # Clean up response in case Claude wraps it in markdown
-        if response_text.startswith("```"):
-            response_text = response_text.split("\n", 1)[1]
-            response_text = response_text.rsplit("```", 1)[0].strip()
+        if raw.startswith("```"):
+            raw = raw.split("\n", 1)[1]
+            raw = raw.rsplit("```", 1)[0].strip()
 
-        categories_data = json.loads(response_text)
+        categories_data = json.loads(raw)
 
         # Build category list matching headline order
         categories = ["Uncategorised"] * len(headlines_list)
@@ -198,7 +201,7 @@ def save_to_excel(all_headlines: dict, categories: list[str], today_date: str, f
     logger.info(f"Saved {len(flat_headlines)} headlines to {filepath} (total rows: {ws.max_row - 1})")
 
 
-def categorize_all(all_headlines: dict, api_key: str, model: str = "claude-sonnet-4-5") -> list[str]:
+def categorize_all(all_headlines: dict, api_key: str, model: str = DEFAULT_MODEL) -> list[str]:
     """
     Categorise every headline. Returns a flat list of category strings
     in the same order as the flattened headlines (source by source).
@@ -215,7 +218,7 @@ def categorize_all(all_headlines: dict, api_key: str, model: str = "claude-sonne
 
 
 def archive_headlines(all_headlines: dict, api_key: str, today_date: str,
-                      model: str = "claude-sonnet-4-5", filepath: str = ARCHIVE_FILE,
+                      model: str = DEFAULT_MODEL, filepath: str = ARCHIVE_FILE,
                       categories: list[str] = None):
     """
     Archive pipeline: categorise via AI (unless categories supplied) → save to Excel.

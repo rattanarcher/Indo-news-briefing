@@ -4,6 +4,8 @@ Sends collected headlines to Claude API and returns an English summary.
 """
 
 import anthropic
+
+from src.claude_config import DEFAULT_MODEL, call_kwargs, response_text
 import logging
 
 logger = logging.getLogger(__name__)
@@ -59,7 +61,7 @@ Headlines:
 Write the summary now in HTML-ready format."""
 
 
-def summarize_headlines(headlines_text: str, api_key: str, today_date: str = "", model: str = "claude-sonnet-4-5") -> str:
+def summarize_headlines(headlines_text: str, api_key: str, today_date: str = "", model: str = DEFAULT_MODEL) -> str:
     """
     Send headlines to Claude API and return an English summary.
 
@@ -79,7 +81,8 @@ def summarize_headlines(headlines_text: str, api_key: str, today_date: str = "",
 
         message = client.messages.create(
             model=model,
-            max_tokens=5000,
+            max_tokens=8000,
+            **call_kwargs(),
             messages=[
                 {
                     "role": "user",
@@ -88,7 +91,7 @@ def summarize_headlines(headlines_text: str, api_key: str, today_date: str = "",
             ]
         )
 
-        summary = message.content[0].text
+        summary = response_text(message)
         logger.info(f"Summary generated ({len(summary)} chars, model={model})")
         return summary
 

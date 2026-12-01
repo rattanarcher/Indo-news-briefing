@@ -132,7 +132,7 @@ indo-news-briefing/
 - **Change summary language** — Edit the prompt in `src/summarizer.py`
 - **Change topic categories** — Edit the categorisation prompt in `src/archive.py`
 - **Change schedule** — Edit the cron expression in `.github/workflows/daily_news.yml`
-- **Change Claude model** — Set `CLAUDE_MODEL` env var (default: `claude-sonnet-4-20250514`)
+- **Change Claude model** — Set `CLAUDE_MODEL` env var (default: `claude-sonnet-5-5`, set in `src/claude_config.py`)
 - **Add email recipients** — Update `EMAIL_TO` secret with comma-separated addresses
 
 ## Troubleshooting

@@ -19,6 +19,7 @@ from src.briefing_archive import archive_briefing
 from src.subscribers import build_recipient_list
 from src.weekly_review import generate_weekly_review
 from src.commentary_review import generate_commentary_review
+from src.claude_config import model_name
 
 # ─── Configuration (all from environment variables) ─────────────────
 
@@ -33,7 +34,7 @@ SUBSCRIBER_CSV_URL = os.environ.get("SUBSCRIBER_CSV_URL", "")
 USE_TLS = os.environ.get("SMTP_USE_TLS", "true").lower() == "true"
 
 # Optional: override Claude model
-CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "claude-sonnet-4-5")
+CLAUDE_MODEL = model_name()
 
 # Archiving: set ARCHIVE_ENABLED=false to skip the Excel archive step
 # (used by the test workflow so test runs don't touch the archive)

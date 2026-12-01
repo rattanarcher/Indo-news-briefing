@@ -14,6 +14,8 @@ import logging
 from datetime import datetime, timezone, timedelta
 
 import anthropic
+
+from src.claude_config import DEFAULT_MODEL, call_kwargs, response_text
 import pandas as pd
 
 logger = logging.getLogger(__name__)
@@ -122,7 +124,7 @@ def _build_headlines_block(week: pd.DataFrame) -> str:
 
 
 def generate_weekly_review(api_key: str, end_date: datetime,
-                           model: str = "claude-sonnet-4-5") -> str:
+                           model: str = DEFAULT_MODEL) -> str:
     """
     Generate the three-paragraph weekly review.
 
@@ -186,7 +188,8 @@ def generate_weekly_review(api_key: str, end_date: datetime,
         for _ in range(15):
             response = client.messages.create(
                 model=model,
-                max_tokens=6000,
+                max_tokens=10000,
+                **call_kwargs(),
                 tools=tools,
                 messages=messages,
                 # web_fetch is a beta feature and needs this header.
