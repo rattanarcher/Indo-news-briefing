@@ -178,3 +178,4 @@ date,is_monday,model,summary_chars,weekly_chars,commentary_chars,n_cited_urls,we
 2026-12-05,False,claude-sonnet-5-5,6547,0,0,29,
 2026-12-06,False,claude-sonnet-5-5,8307,0,0,38,
 2026-12-07,True,claude-sonnet-5-5,6788,6607,1816,58,"Prabowo publicly accused ex-police chief Listyo Sigit of wanting to kill him, and Jokowi denied ordering any wiretapping, treason or murder. || Riots that began after a Papuan students' rally in Kendari spread across Papua, killing at least 64 people and displacing more than 11,000. || Gibran's resignation left the vice presidency vacant as the MPR prepared a 11 December vote and PSI lost more members."
+2026-12-08,False,claude-sonnet-5-5,8044,0,0,34,
