@@ -185,3 +185,4 @@ date,is_monday,model,summary_chars,weekly_chars,commentary_chars,n_cited_urls,we
 2026-12-12,False,claude-sonnet-5-5,9292,0,0,44,
 2026-12-13,False,claude-sonnet-5-5,7736,0,0,36,
 2026-12-14,True,claude-sonnet-5-5,8888,7269,4399,73,"The MPR installed Agriculture Minister Andi Amran Sulaiman as Indonesia's 15th vice president by consensus on December 11 after rival candidate Sugiono stepped aside. || Vice President Amran made Papua his first working trip, reaching Wamena on December 14 as the region recovered from riots that killed at least 62 people. || Prabowo left for the G20 summit in Miami right after the vice-presidential inauguration, with a possible meeting with Donald Trump on the agenda."
+2026-12-16,False,claude-sonnet-5-5,9324,0,0,40,
