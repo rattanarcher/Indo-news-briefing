@@ -194,3 +194,4 @@ date,is_monday,model,summary_chars,weekly_chars,commentary_chars,n_cited_urls,we
 2026-12-22,False,claude-sonnet-5-5,7322,0,0,34,
 2026-12-23,False,claude-sonnet-5-5,7428,0,0,32,
 2026-12-24,False,claude-sonnet-5-5,8078,0,0,36,
+2026-12-25,False,claude-sonnet-5-5,6694,0,0,31,
