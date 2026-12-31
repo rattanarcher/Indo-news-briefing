@@ -200,3 +200,4 @@ date,is_monday,model,summary_chars,weekly_chars,commentary_chars,n_cited_urls,we
 2026-12-28,True,claude-sonnet-5-5,7059,6745,1539,56,"Indonesia's election ethics body dismissed one KPU commissioner and removed the KPU chair over the rule that cleared Gibran's 2024 vice-presidential candidacy. || Prabowo said he does not care that many ministers served under Jokowi, while the agriculture minister post stayed vacant after Amran became vice president. || Malaysia's UMNO-led Barisan Nasional quit Anwar's government, then agreed to stay after the king ordered ministers to remain, leaving the deputy prime minister post disputed."
 2026-12-29,False,claude-sonnet-5-5,6616,0,0,28,
 2026-12-30,False,claude-sonnet-5-5,8218,0,0,37,
+2026-12-31,False,claude-sonnet-5-5,6958,0,0,31,
