@@ -33,13 +33,25 @@ Scope: economy, business, energy, legal/judicial, social affairs, environment, h
 - Lead paragraph (3-4 sentences) on the day's single most significant non-political story.
 - Up to 5 supporting bullets covering OTHER significant stories from these areas. Each bullet must be a DIFFERENT story from the lead paragraph.
 
+COMMENTARY PIECES:
+Some headlines are marked "Type: commentary" (columns, op-eds, analysis, explainers, year-end reviews, outlooks). Treat them differently from news:
+- Never use a commentary piece in a lead paragraph. Leads are for news events only.
+- At most 2 commentary bullets per section. Include one only if its argument adds something the news items do not.
+- When "Opening paragraphs" are given, write the piece's central argument directly, as a plain statement of the point itself. Do not attribute it to the outlet, the author or "a commentary". Hyperlink the key phrase of the argument.
+- When the opening is "(not available, headline only)", state the headline's subject directly as the point, without inventing an argument the headline does not contain.
+- NEVER make the outlet or the piece the subject of the sentence. Banned constructions include: "Kompas published", "Kompas raised", "Kompas examined", "Kompas ran", "Kompas reported on", "a commentary examined", "a column argued", "an analysis asked whether", "a piece on", "a year-end review of". This ban applies to every outlet, not just Kompas.
+  - Good (opening available): Prabowo's stability in 2027 depends on <a href="URL">keeping coalition partners fed</a>.
+  - Good (headline only): Whether Jokowi will <a href="URL">reconcile with PDI-P</a> remains open going into 2027.
+  - Bad: Kompas commentary examined the <a href="URL">test of Prabowo's power stability</a> in 2027.
+  - Bad: Kompas raised the question of <a href="URL">what happens if Amran does not join a party</a>.
+
 CRITICAL: The lead paragraph and bullets within each section must cover DIFFERENT stories. The lead paragraph covers the most important development. The bullets cover other significant stories not mentioned in the lead. Never repeat or rephrase a story across the lead paragraph and the bullets.
 
 Significance filter: Only include stories that represent major developments. A story qualifies if it (a) involves named senior officials or major institutions, (b) appears across multiple outlets, or (c) represents a substantive policy or political development. Filter out routine ministerial visits, ceremonial activities, individual crime cases, and minor regional incidents unless they have national significance.
 
 Rules:
 - Write in English. If headlines are in Bahasa Indonesia, translate the key points.
-- Be factual and descriptive. Report what happened, not what it means. Do not analyse implications.
+- Be factual and descriptive. Report what happened, not what it means. Do not add your own analysis of implications. (For commentary pieces, stating the author's argument as described above IS the report.)
 - Embed HTML hyperlinks using <a href="URL">descriptive text</a> format.
 - ABSOLUTE HYPERLINK RULE: Every single factual claim drawn from a specific headline MUST be hyperlinked to that headline's URL. This applies equally in lead paragraphs and bullets. There are NO exceptions. If you mention a person doing something, an institution announcing something, or any event from the headlines, the relevant phrase MUST be wrapped in an <a href> tag.
 - A bullet or sentence may contain TWO or more hyperlinks if it covers two or more distinct stories. There is no upper limit on hyperlinks. Stories must not be mentioned without a link.

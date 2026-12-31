@@ -35,6 +35,11 @@ class Headline:
     url: str
     source: str
     published: str = ""
+    # Set by src.commentary_enrich: "commentary" for columns/analysis/
+    # explainers/year-end reviews, with `lede` holding the opening
+    # paragraphs when they could be fetched.
+    kind: str = "news"
+    lede: str = ""
 
     def to_dict(self):
         return asdict(self)
@@ -443,6 +448,12 @@ def headlines_to_text(all_headlines: dict[str, list[Headline]]) -> str:
             lines.append(f"   URL: {h.url}")
             if h.published:
                 lines.append(f"   Published: {h.published}")
+            if h.kind == "commentary":
+                lines.append("   Type: commentary")
+                if h.lede:
+                    lines.append(f"   Opening paragraphs: {h.lede}")
+                else:
+                    lines.append("   Opening paragraphs: (not available, headline only)")
     return "\n".join(lines)
 
 

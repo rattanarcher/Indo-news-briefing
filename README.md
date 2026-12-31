@@ -133,6 +133,7 @@ indo-news-briefing/
 - **Change topic categories** — Edit the categorisation prompt in `src/archive.py`
 - **Change schedule** — Edit the cron expression in `.github/workflows/daily_news.yml`
 - **Change Claude model** — Set `CLAUDE_MODEL` env var (default: `claude-sonnet-5-5`, set in `src/claude_config.py`)
+- **Commentary enrichment** — Columns, analysis and year-end pieces are flagged by Claude and their opening paragraphs fetched, so the summary states the argument instead of "Kompas examined X". Disable with `COMMENTARY_ENRICH=false`; cap pieces fetched per day with `COMMENTARY_MAX_PIECES` (default 10).
 - **Add email recipients** — Update `EMAIL_TO` secret with comma-separated addresses
 
 ## Troubleshooting

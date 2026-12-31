@@ -20,6 +20,7 @@ from src.subscribers import build_recipient_list
 from src.weekly_review import generate_weekly_review
 from src.commentary_review import generate_commentary_review
 from src.claude_config import model_name
+from src.commentary_enrich import enrich_commentary
 
 # ─── Configuration (all from environment variables) ─────────────────
 
@@ -39,6 +40,11 @@ CLAUDE_MODEL = model_name()
 # Archiving: set ARCHIVE_ENABLED=false to skip the Excel archive step
 # (used by the test workflow so test runs don't touch the archive)
 ARCHIVE_ENABLED = os.environ.get("ARCHIVE_ENABLED", "true").lower() == "true"
+
+# Commentary enrichment: flag columns/analysis and fetch their opening
+# paragraphs so the summary states the argument, not "Kompas examined X".
+# Set COMMENTARY_ENRICH=false to skip.
+COMMENTARY_ENRICH = os.environ.get("COMMENTARY_ENRICH", "true").lower() == "true"
 # Briefing archive: set BRIEFING_ARCHIVE_ENABLED=false to skip saving the
 # generated briefing to the briefings/ folder (used by the test workflow).
 BRIEFING_ARCHIVE_ENABLED = os.environ.get("BRIEFING_ARCHIVE_ENABLED", "true").lower() == "true"
@@ -89,6 +95,11 @@ def main():
     total = sum(len(v) for v in all_headlines.values())
     if total == 0:
         logger.warning("No headlines fetched from any source. Sending error notice.")
+
+    # ── Step 1b: Commentary enrichment (best-effort) ─────────────
+    if COMMENTARY_ENRICH and total:
+        logger.info("Step 1b: Identifying commentary pieces and fetching openings...")
+        enrich_commentary(all_headlines, ANTHROPIC_API_KEY, model=CLAUDE_MODEL)
 
     headlines_text = headlines_to_text(all_headlines)
 

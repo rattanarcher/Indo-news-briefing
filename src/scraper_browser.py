@@ -80,7 +80,18 @@ def fetch_kompas_browser() -> list[Headline]:
         for a in anchors:
             try:
                 href = a.get_attribute("href") or ""
-                title = (a.inner_text() or "").strip()
+                raw_text = (a.inner_text() or "").strip()
+
+                # Skip the numbered most-read widget. Its link text is
+                # "<rank>\n<title>\n<section>", e.g. "8\nTahun 2027, ...\nNasional".
+                # Those entries are popularity picks (often viral/soft items),
+                # not the news list, so they are dropped entirely.
+                if re.match(r"^\d{1,2}\s*\n", raw_text):
+                    continue
+
+                # Regular list items carry "<title>\n<section>\n<date>".
+                # Keep only the title line.
+                title = raw_text.split("\n", 1)[0].strip()
 
                 # Kompas article URLs include /read/YYYY/MM/DD/
                 if not re.search(r'kompas\.com/read/\d{4}/\d{2}/\d{2}/', href):
