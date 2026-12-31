@@ -32,7 +32,14 @@ from src.scraper import HEADERS, REQUEST_TIMEOUT
 
 logger = logging.getLogger(__name__)
 
-MAX_PIECES = int(os.environ.get("COMMENTARY_MAX_PIECES", "10"))
+MAX_PIECES = int(os.environ.get("COMMENTARY_MAX_PIECES", "15"))
+# Sites that block or stall plain requests: go straight to the browser.
+BROWSER_FIRST_HOSTS = ("kompas.com", "detik.com")
+# Fetched in this order when the cap bites. Kompas first: its columns are
+# the main reason this step exists, and it is scraped last, so without
+# this it lost every slot to earlier sources.
+PRIORITY_HOSTS = ("kompas.com",)
+LEDE_REQUEST_TIMEOUT = 8
 # Collect opening paragraphs until TARGET_CHARS is reached (or MAX_PARAGRAPHS).
 # A fixed count of 3 is too little: Kompas columns use one-sentence
 # paragraphs, so 3 paragraphs (~600 chars) is only the scene-setting and
@@ -47,7 +54,7 @@ Identify the ones that are COMMENTARY rather than NEWS.
 
 COMMENTARY = opinion columns, op-eds, editorials, analysis pieces, explainers, features that interpret rather than report, year-end reviews, retrospectives, and outlooks/predictions. Typical signs: the headline names a topic, theme or question instead of reporting an event; it is phrased as a question ("Akankah...?", "Mengapa...?", "Ke Mana Arah...?"); it is an essay-style title ("Republik dalam Cengkeraman Feodalisme Kekuasaan", "Papua dan Politik yang Kehilangan Hati"); or it frames a test, lesson, paradox, legacy, or the year ahead or behind ("Ujian...", "Menakar...", "Membaca...", "Kilas Balik...", "Tahun 2027...").
 
-NEWS = a report of something that happened or was said: an arrest, a ruling, a statement, a meeting, a decision, a disaster, a figure released. A news headline quoting an analyst's reaction to an event ("Pengamat: ...") is still NEWS.
+NEWS = a report of something that happened or was said: an arrest, a ruling, a statement, a meeting, a decision, a disaster, a figure released. A news headline quoting an analyst's reaction to an event ("Pengamat: ...") is still NEWS. A headline reporting that a named person asked, questioned or wondered something is NEWS even if it contains a question word ("Dino Patti Djalal Bertanya-tanya Mengapa ..."). An organisation announcing its own programme or results is NEWS (a press release), not commentary.
 
 When unsure, choose NEWS.
 
@@ -139,6 +146,10 @@ def extract_opening(html: str, target: int = TARGET_CHARS, max_chars: int = LEDE
             t = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
             if len(t) < 40 or _SKIP_PARA.match(t):
                 continue
+            # Skip leading author-bio lines ("Dosen Informatika FTI UII"):
+            # real body paragraphs end in sentence punctuation.
+            if not paras and not re.search(r'[.?!"\u201d]$', t):
+                continue
             if not paras and _DATELINE_HINT.search(t[:60]):
                 t = _DATELINE.sub("", t, count=1).strip()
             paras.append(t)
@@ -155,7 +166,7 @@ def extract_opening(html: str, target: int = TARGET_CHARS, max_chars: int = LEDE
 
 def _fetch_requests(url: str) -> str:
     try:
-        r = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+        r = requests.get(url, headers=HEADERS, timeout=LEDE_REQUEST_TIMEOUT)
         r.raise_for_status()
         return extract_opening(r.text)
     except Exception as e:
@@ -207,8 +218,8 @@ def fetch_openings(urls: list[str]) -> dict[str, str]:
     results = {}
     browser_queue = []
     for url in urls:
-        if "kompas.com" in url:
-            browser_queue.append(url)  # Kompas blocks plain requests
+        if any(host in url for host in BROWSER_FIRST_HOSTS):
+            browser_queue.append(url)
             continue
         text = _fetch_requests(url)
         if text:
@@ -232,6 +243,7 @@ def enrich_commentary(all_headlines: dict, api_key: str, model: str = DEFAULT_MO
             return 0
 
         flagged = [flat[i] for i in idx]
+        flagged.sort(key=lambda h: 0 if any(x in h.url for x in PRIORITY_HOSTS) else 1)
         for h in flagged:
             h.kind = "commentary"
 
