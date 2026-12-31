@@ -173,3 +173,31 @@ date,is_monday,model,summary_chars,weekly_chars,commentary_chars,n_cited_urls,we
 2026-11-29,False,claude-sonnet-4-5,6460,0,0,27,
 2026-11-30,True,claude-sonnet-4-5,7336,4389,1575,41,President Prabowo's two vice-presidential nominees underwent verification and medical examinations as the MPR prepared for a December 11 election to fill the vacancy left by Gibran's resignation. || Indonesia secured entry into the CPTPP accession process while facing a proposed 18 percent US tariff on select goods under a Section 301 investigation. || Police named six officers including former chief Listyo Sigit Prabowo as treason suspects in an alleged plot to undermine President Prabowo's administration through illegal wiretapping.
 2026-12-01,False,claude-sonnet-4-5,318,0,0,0,
+2026-12-03,False,claude-sonnet-5-5,8174,0,0,38,
+2026-12-04,False,claude-sonnet-5-5,6595,0,0,30,
+2026-12-05,False,claude-sonnet-5-5,6547,0,0,29,
+2026-12-06,False,claude-sonnet-5-5,8307,0,0,38,
+2026-12-07,True,claude-sonnet-5-5,6788,6607,1816,58,"Prabowo publicly accused ex-police chief Listyo Sigit of wanting to kill him, and Jokowi denied ordering any wiretapping, treason or murder. || Riots that began after a Papuan students' rally in Kendari spread across Papua, killing at least 64 people and displacing more than 11,000. || Gibran's resignation left the vice presidency vacant as the MPR prepared a 11 December vote and PSI lost more members."
+2026-12-08,False,claude-sonnet-5-5,8044,0,0,34,
+2026-12-09,False,claude-sonnet-5-5,6857,0,0,28,
+2026-12-10,False,claude-sonnet-5-5,7475,0,0,34,
+2026-12-11,False,claude-sonnet-5-5,8475,0,0,40,
+2026-12-12,False,claude-sonnet-5-5,9292,0,0,44,
+2026-12-13,False,claude-sonnet-5-5,7736,0,0,36,
+2026-12-14,True,claude-sonnet-5-5,8888,7269,4399,73,"The MPR installed Agriculture Minister Andi Amran Sulaiman as Indonesia's 15th vice president by consensus on December 11 after rival candidate Sugiono stepped aside. || Vice President Amran made Papua his first working trip, reaching Wamena on December 14 as the region recovered from riots that killed at least 62 people. || Prabowo left for the G20 summit in Miami right after the vice-presidential inauguration, with a possible meeting with Donald Trump on the agenda."
+2026-12-16,False,claude-sonnet-5-5,7426,0,0,33,
+2026-12-17,False,claude-sonnet-5-5,9825,0,0,43,
+2026-12-18,False,claude-sonnet-5-5,8016,0,0,34,
+2026-12-19,False,claude-sonnet-5-5,8048,0,0,35,
+2026-12-20,False,claude-sonnet-5-5,7045,0,0,33,
+2026-12-21,True,claude-sonnet-5-5,8748,6510,2682,69,"New Vice President Amran Sulaiman made Papua's post-riot recovery his first priority, holding repeated meetings and committing funds, while soldiers' refusal of Papua postings drew attention. || Prabowo had not named a new agriculture minister by Sunday, with Sudaryono the most frequently mentioned candidate after Amran's move to the vice presidency. || Prabowo attended the G20 summit in Miami, met Trump, signed the Doral Declaration and returned reporting US$3.4 billion in investment opportunities."
+2026-12-22,False,claude-sonnet-5-5,7322,0,0,34,
+2026-12-23,False,claude-sonnet-5-5,7428,0,0,32,
+2026-12-24,False,claude-sonnet-5-5,8078,0,0,36,
+2026-12-25,False,claude-sonnet-5-5,6694,0,0,31,
+2026-12-26,False,claude-sonnet-5-5,6843,0,0,32,
+2026-12-27,False,claude-sonnet-5-5,7408,0,0,33,
+2026-12-28,True,claude-sonnet-5-5,7059,6745,1539,56,"Indonesia's election ethics body dismissed one KPU commissioner and removed the KPU chair over the rule that cleared Gibran's 2024 vice-presidential candidacy. || Prabowo said he does not care that many ministers served under Jokowi, while the agriculture minister post stayed vacant after Amran became vice president. || Malaysia's UMNO-led Barisan Nasional quit Anwar's government, then agreed to stay after the king ordered ministers to remain, leaving the deputy prime minister post disputed."
+2026-12-29,False,claude-sonnet-5-5,6616,0,0,28,
+2026-12-30,False,claude-sonnet-5-5,8218,0,0,37,
+2026-12-31,False,claude-sonnet-5-5,6958,0,0,31,
